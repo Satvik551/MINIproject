@@ -42,9 +42,9 @@ const EXPECTED_COLLECTIONS = [
 
 function getNextMondayDateString() {
   const date = new Date();
-  const day = date.getDay(); // 0 = Sun, 1 = Mon
+  const day = date.getDay(); 
   const daysUntilNextMonday = ((8 - day) % 7) || 7;
-  date.setDate(date.getDate() + daysUntilNextMonday + 7); // 2 weeks ahead Monday
+  date.setDate(date.getDate() + daysUntilNextMonday + 7); 
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, '0');
   const dd = String(date.getDate()).padStart(2, '0');
@@ -73,7 +73,7 @@ async function runTests() {
   }
 
   try {
-    // DB-01: Connect to the existing MongoDB Atlas cluster
+    
     await recordCase('DB-01', 'Connect to the existing MongoDB Atlas cluster', async () => {
       await connectDB();
       assert.strictEqual(mongoose.connection.readyState, 1, 'Mongoose connection must be ready');
@@ -82,10 +82,10 @@ async function runTests() {
       return 'Connected and pinged Atlas cluster';
     });
 
-    // Seed idempotently first so dataset & collections are ready
+    
     await seedDatabase();
 
-    // DB-02: Verify roomsync database access & 12 collections
+    
     await recordCase('DB-02', 'Verify roomsync database access', async () => {
       assert.strictEqual(
         mongoose.connection.name,
@@ -103,7 +103,7 @@ async function runTests() {
     const division = await Division.findOne({ divisionCode: 'CSE-5A' });
     assert.ok(division, 'CSE-5A division must exist');
 
-    // DB-03: Create and retrieve student records
+    
     await recordCase('DB-03', 'Create and retrieve student records', async () => {
       const testUsn = `1CR24CST${String(testRunTag).slice(-4)}`;
       const created = await Student.create({
@@ -124,7 +124,7 @@ async function runTests() {
       return `Created & retrieved USN ${testUsn}`;
     });
 
-    // DB-04: Create and retrieve faculty records
+    
     await recordCase('DB-04', 'Create and retrieve faculty records', async () => {
       const testFacId = `FACT${String(testRunTag).slice(-4)}`;
       const created = await Faculty.create({
@@ -143,7 +143,7 @@ async function runTests() {
       return `Created & retrieved Faculty ID ${testFacId}`;
     });
 
-    // DB-05: Verify exactly three initially free classrooms
+    
     await recordCase('DB-05', 'Verify exactly three initially free classrooms', async () => {
       const availability = await listAvailabilityForWindow({
         resourceType: 'CLASSROOM',
@@ -167,7 +167,7 @@ async function runTests() {
     const hodFaculty = await Faculty.findOne({ facultyId: 'FAC001', isHOD: true });
     const hodUser = await User.findById(hodFaculty.userId);
 
-    // DB-06: Verify classroom booking persistence
+    
     let facultyClassroomBooking;
     await recordCase('DB-06', 'Verify classroom booking persistence', async () => {
       facultyClassroomBooking = await createBooking({
@@ -191,7 +191,7 @@ async function runTests() {
       return `Persisted booking ${persisted.bookingCode} for ROOM-101`;
     });
 
-    // DB-07: Verify laboratory booking persistence
+    
     let labBooking;
     await recordCase('DB-07', 'Verify laboratory booking persistence', async () => {
       labBooking = await createBooking({
@@ -215,9 +215,9 @@ async function runTests() {
       return `Persisted booking ${persisted.bookingCode} for LAB-203`;
     });
 
-    // DB-08: Verify HOD override transaction
+    
     await recordCase('DB-08', 'Verify HOD override transaction', async () => {
-      // Step 1: HOD searches ROOM-101 for the same slot
+      
       const hodCheck = await checkResourceAvailability({
         resourceType: 'CLASSROOM',
         resourceId: 'ROOM-101',
@@ -231,7 +231,7 @@ async function runTests() {
       assert.strictEqual(hodCheck.overrideRequiresConfirmation, true);
       assert.ok(hodCheck.existingBooking.facultyId.name, 'Faculty details must be displayed');
 
-      // Step 2: Unconfirmed override must ask for confirmation
+      
       await assert.rejects(
         () =>
           overrideBookingByHOD({
@@ -246,7 +246,7 @@ async function runTests() {
         (err) => err.statusCode === 400 && err.details?.requiresConfirmation === true
       );
 
-      // Step 3: Confirmed override runs MongoDB transaction
+      
       const overrideRes = await overrideBookingByHOD({
         targetBookingId: facultyClassroomBooking._id,
         hodUser,
@@ -267,7 +267,7 @@ async function runTests() {
       assert.strictEqual(newBooking.status, 'APPROVED', 'HOD booking must be APPROVED');
       assert.strictEqual(newBooking.bookedByRole, 'HOD');
 
-      // Verify HOD booking itself cannot be overridden
+      
       const secondHodCheck = await checkResourceAvailability({
         resourceType: 'CLASSROOM',
         resourceId: 'ROOM-101',
@@ -278,7 +278,7 @@ async function runTests() {
       });
       assert.strictEqual(secondHodCheck.canOverride, false, 'HOD bookings cannot be overridden');
 
-      // Verify official timetable class (ROOM-104) cannot be overridden
+      
       const timetableCheck = await checkResourceAvailability({
         resourceType: 'CLASSROOM',
         resourceId: 'ROOM-104',
@@ -293,9 +293,9 @@ async function runTests() {
       return `Overrode ${oldBooking.bookingCode} -> ${newBooking.bookingCode} with notification & audit`;
     });
 
-    // DB-09: Verify booking conflict prevention
+    
     await recordCase('DB-09', 'Verify booking conflict prevention', async () => {
-      // Exact overlap on LAB-203 (10:00-11:00)
+      
       await assert.rejects(
         () =>
           createBooking({
@@ -312,7 +312,7 @@ async function runTests() {
         (err) => err.statusCode === 409
       );
 
-      // Partial overlap on LAB-203 (10:30-11:30)
+      
       await assert.rejects(
         () =>
           createBooking({
@@ -332,7 +332,7 @@ async function runTests() {
       return 'Rejected exact and partial overlapping bookings with 409 Conflict';
     });
 
-    // DB-10: Verify duplicate seed prevention
+    
     await recordCase('DB-10', 'Verify duplicate seed prevention', async () => {
       const bookingsBefore = await Booking.countDocuments();
       const firstSeed = await seedDatabase();
@@ -353,7 +353,7 @@ async function runTests() {
 
     console.log('\nAll 10 database tests (DB-01 through DB-10) passed.');
   } finally {
-    // Clean up only the transient test records created during this test run
+    
     if (createdBookingIds.length > 0) {
       await Notification.deleteMany({ relatedBookingId: { $in: createdBookingIds } });
       await SystemLog.deleteMany({ entityId: { $in: createdBookingIds } });

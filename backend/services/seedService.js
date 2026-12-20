@@ -420,7 +420,7 @@ function buildTimetableSchedule() {
     });
   });
 
-  // Two afternoon lab sessions in LAB-201 and LAB-202
+  
   entries.push({
     slotCode: 'TT-CSE5A-TUE-1400-L201',
     dayOfWeek: 'TUESDAY',
@@ -443,16 +443,13 @@ function buildTimetableSchedule() {
   return entries;
 }
 
-/**
- * Idempotent seed script using stable upserts.
- * Never drops the database, never deletes collections, and preserves booking history.
- */
+
 async function seedDatabase() {
   await ensureCollectionsAndIndexes();
 
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD_PLAIN, 10);
 
-  // 1. Admin user (idempotent upsert)
+  
   await User.findOneAndUpdate(
     { email: 'admin@roomsync.demo' },
     {
@@ -469,7 +466,7 @@ async function seedDatabase() {
     { upsert: true, new: true }
   );
 
-  // 2. Faculty members + linked User accounts
+  
   const facultyMap = new Map();
   for (const fac of FACULTY_SEED) {
     const facultyDoc = await Faculty.findOneAndUpdate(
@@ -516,7 +513,7 @@ async function seedDatabase() {
     facultyMap.set(fac.facultyId, facultyDoc);
   }
 
-  // 3. 10 Classrooms (exactly 3 initially free: Room 101, Room 102, Room 103)
+  
   const classroomMap = new Map();
   for (const room of CLASSROOM_SEED) {
     const roomDoc = await Classroom.findOneAndUpdate(
@@ -542,7 +539,7 @@ async function seedDatabase() {
     classroomMap.set(room.roomCode, roomDoc);
   }
 
-  // 4. 5 Laboratories
+  
   const labMap = new Map();
   for (const lab of LABORATORY_SEED) {
     const inCharge = facultyMap.get(lab.inChargeFacultyIdKey);
@@ -569,7 +566,7 @@ async function seedDatabase() {
     labMap.set(lab.labCode, labDoc);
   }
 
-  // 5. Single Division (CSE, 5th Semester, Division A)
+  
   const divisionDoc = await Division.findOneAndUpdate(
     { divisionCode: 'CSE-5A' },
     {
@@ -589,7 +586,7 @@ async function seedDatabase() {
     { upsert: true, new: true }
   );
 
-  // 6. 50 Sample Students + linked User accounts
+  
   for (let i = 1; i <= 50; i += 1) {
     const padded = String(i).padStart(3, '0');
     const usn = `1CR24CS${padded}`;
@@ -638,7 +635,7 @@ async function seedDatabase() {
     }
   }
 
-  // 7. 8 Subjects
+  
   const subjectMap = new Map();
   for (const subj of SUBJECT_SEED) {
     const facDoc = facultyMap.get(subj.facultyIdKey);
@@ -663,7 +660,7 @@ async function seedDatabase() {
     subjectMap.set(subj.subjectCode, subjectDoc);
   }
 
-  // 8. One Weekly Timetable
+  
   const scheduleEntries = buildTimetableSchedule();
   for (const entry of scheduleEntries) {
     const subjectDoc = subjectMap.get(entry.subjectCode);
@@ -699,7 +696,7 @@ async function seedDatabase() {
     );
   }
 
-  // Record idempotent seed marker in systemlogs (upsert by action+message key)
+  
   await SystemLog.findOneAndUpdate(
     { action: 'DEMO_SEED_COMPLETED', entityType: 'Division', entityId: divisionDoc._id },
     {

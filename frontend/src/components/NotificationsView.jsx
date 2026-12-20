@@ -8,7 +8,7 @@ export default function NotificationsView({ notifications, onRefresh }) {
       await api.markNotificationRead(id);
       if (onRefresh) onRefresh();
     } catch {
-      // Ignore transient error
+      
     }
   }
 

@@ -73,7 +73,7 @@ export default function EngineExecutionCenter() {
   const [history, setHistory] = useState([]);
   const [error, setError] = useState('');
 
-  // Interactive 12-Feature Workbench state
+  
   const [selectedFeature, setSelectedFeature] = useState('OS-01');
   const [algo, setAlgo] = useState('PRIORITY');
   const [intervalAEnd, setIntervalAEnd] = useState('11:00');
@@ -90,7 +90,7 @@ export default function EngineExecutionCenter() {
       const res = await api.getEngineTestHistory();
       setHistory(res.history || []);
     } catch {
-      // Ignore if backend unavailable
+      
     }
   }
 
@@ -252,7 +252,7 @@ export default function EngineExecutionCenter() {
 
   return (
     <div>
-      {/* Header Banner */}
+      {}
       <div
         className="dashboard-card card-3d glow-border"
         style={{
@@ -303,7 +303,7 @@ export default function EngineExecutionCenter() {
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      {/* Three 3D Animated Engine Cards */}
+      {}
       <div className="engine-grid perspective-container">
         {ENGINE_METADATA.map((eng) => {
           const Icon = eng.icon;
@@ -339,7 +339,7 @@ export default function EngineExecutionCenter() {
                     )}
                   </div>
 
-                  {/* Four Feature Descriptions */}
+                  {}
                   <div className="feature-pill-list" style={{ marginTop: 14 }}>
                     {eng.features.map((f) => (
                       <div key={f.id} className="feature-pill">
@@ -354,7 +354,7 @@ export default function EngineExecutionCenter() {
                   </div>
                 </div>
 
-                {/* Live Execution Metrics */}
+                {}
                 <div>
                   <div
                     className="detail-box"
@@ -409,7 +409,7 @@ export default function EngineExecutionCenter() {
         })}
       </div>
 
-      {/* Detailed Results Table */}
+      {}
       {showDetails && detailedCases.length > 0 && (
         <div className="dashboard-card card-3d" style={{ padding: 20, marginBottom: 24 }}>
           <h3 style={{ marginBottom: 12 }}>Detailed Test Execution Results ({detailedCases.length} Cases)</h3>
@@ -452,7 +452,7 @@ export default function EngineExecutionCenter() {
         </div>
       )}
 
-      {/* Interactive 12-Feature Playground */}
+      {}
       <div className="dashboard-card card-3d" style={{ padding: 22, marginBottom: 24 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
           <div>
@@ -504,7 +504,7 @@ export default function EngineExecutionCenter() {
           </div>
         </div>
 
-        {/* Contextual Parameters */}
+        {}
         <div className="filter-bar" style={{ marginBottom: 14 }}>
           {selectedFeature === 'OS-01' && (
             <div className="field-group">
@@ -559,7 +559,7 @@ export default function EngineExecutionCenter() {
           )}
         </div>
 
-        {/* Gantt Chart visualization for OS-01 */}
+        {}
         {interactiveResult?.ganttChart && (
           <div style={{ marginBottom: 14 }}>
             <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: 6 }}>
@@ -593,7 +593,7 @@ export default function EngineExecutionCenter() {
         )}
       </div>
 
-      {/* Saved Execution Logs in MongoDB */}
+      {}
       <div className="dashboard-card" style={{ padding: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <Clock size={18} color="#2563eb" />

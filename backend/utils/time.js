@@ -8,9 +8,7 @@ const DAYS_OF_WEEK = [
   'SATURDAY'
 ];
 
-/**
- * Converts HH:MM (24-hour) string into minutes since midnight.
- */
+
 function timeToMinutes(timeStr) {
   if (typeof timeStr !== 'string' || !/^\d{2}:\d{2}$/.test(timeStr.trim())) {
     throw new Error(`Invalid time format "${timeStr}". Expected HH:MM (24-hour).`);
@@ -26,9 +24,7 @@ function timeToMinutes(timeStr) {
   return hours * 60 + minutes;
 }
 
-/**
- * Validates and normalizes YYYY-MM-DD date strings.
- */
+
 function normalizeDateString(dateInput) {
   if (typeof dateInput !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
     throw new Error(`Invalid bookingDate "${dateInput}". Expected YYYY-MM-DD.`);
@@ -47,9 +43,7 @@ function normalizeDateString(dateInput) {
   return trimmed;
 }
 
-/**
- * Returns uppercase day name (e.g., MONDAY) for a YYYY-MM-DD string in local calendar time.
- */
+
 function getDayOfWeek(dateStr) {
   const normalized = normalizeDateString(dateStr);
   const [year, month, day] = normalized.split('-').map(Number);
@@ -57,9 +51,7 @@ function getDayOfWeek(dateStr) {
   return DAYS_OF_WEEK[dateObj.getDay()];
 }
 
-/**
- * Constructs a Date object representing the booking start date-time in local time.
- */
+
 function buildDateTime(dateStr, timeStr) {
   const normalized = normalizeDateString(dateStr);
   timeToMinutes(timeStr);
@@ -68,9 +60,7 @@ function buildDateTime(dateStr, timeStr) {
   return new Date(year, month - 1, day, hours, minutes, 0, 0);
 }
 
-/**
- * Validates [startTime, endTime) and returns minute boundaries.
- */
+
 function parseTimeInterval(startTime, endTime) {
   const startMinute = timeToMinutes(startTime);
   const endMinute = timeToMinutes(endTime);

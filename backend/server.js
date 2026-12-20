@@ -39,7 +39,7 @@ app.use('/api/academic', academicRoutes);
 app.use('/api/engines', engineRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Serve built frontend bundle when available (never exposes backend .env or credentials)
+
 const frontendDistDir = path.resolve(__dirname, '../frontend/dist');
 if (fs.existsSync(path.join(frontendDistDir, 'index.html'))) {
   app.use(express.static(frontendDistDir));

@@ -15,12 +15,10 @@ const { authenticate, requireRoles } = require('../middleware/auth');
 
 const router = express.Router();
 
-// All admin monitoring & management endpoints require ADMIN (or HOD read-only for monitoring where appropriate)
+
 router.use(authenticate);
 
-/**
- * Admin Overview Dashboard metrics (students, faculty, HODs, rooms, labs, bookings, overrides, logs, engine runs)
- */
+
 router.get('/overview', requireRoles('ADMIN', 'HOD'), async (_req, res, next) => {
   try {
     const [
@@ -91,9 +89,7 @@ router.get('/overview', requireRoles('ADMIN', 'HOD'), async (_req, res, next) =>
   }
 });
 
-/**
- * Dedicated HOD Override Monitoring endpoint (Read-Only for Admin & HOD)
- */
+
 router.get('/overrides', requireRoles('ADMIN', 'HOD'), async (_req, res, next) => {
   try {
     const overrides = await OverrideHistory.find()
@@ -128,9 +124,7 @@ router.get('/overrides', requireRoles('ADMIN', 'HOD'), async (_req, res, next) =
   }
 });
 
-/**
- * System Activity Logs (Admin & HOD read-only)
- */
+
 router.get('/logs', requireRoles('ADMIN', 'HOD'), async (_req, res, next) => {
   try {
     const logs = await SystemLog.find().sort({ createdAt: -1 }).limit(100).lean();
@@ -140,9 +134,7 @@ router.get('/logs', requireRoles('ADMIN', 'HOD'), async (_req, res, next) => {
   }
 });
 
-/**
- * Admin Management CRUD: Students, Faculty, Classrooms, Laboratories (ADMIN only)
- */
+
 router.post('/students', requireRoles('ADMIN'), async (req, res, next) => {
   try {
     const { usn, name, email, rollNumber } = req.body || {};

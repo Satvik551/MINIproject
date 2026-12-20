@@ -23,9 +23,7 @@ function generateBookingCode(prefix = 'BKG') {
   return `${prefix}-${Date.now()}-${suffix}`;
 }
 
-/**
- * Executes an async operation inside a MongoDB multi-document transaction.
- */
+
 async function runInTransaction(work) {
   const session = await mongoose.startSession();
   try {
@@ -94,10 +92,7 @@ async function persistRejectedAttempt({ resourceType, resourceId, resource, book
   }
 }
 
-/**
- * Creates and decides a booking atomically. First committed request wins a slot;
- * existing approved bookings are never displaced by this automatic workflow.
- */
+
 async function createBooking({
   resourceType,
   resourceId,
@@ -157,8 +152,8 @@ async function createBooking({
   try {
     let conflictDetails = null;
     const booking = await runInTransaction(async (session) => {
-      // Touch the resource record first. Concurrent transactions for the same
-      // resource serialize here, so the later transaction rechecks conflicts.
+      
+      
       await ResourceModel.updateOne({ _id: resource._id }, { $inc: { bookingLockVersion: 1 } }, { session });
       const currentResource = await ResourceModel.findById(resource._id).session(session).lean();
 
@@ -235,7 +230,7 @@ async function createBooking({
       return created;
     });
 
-    // Notify only after MongoDB has committed the final decision.
+    
     try {
       await deliverBookingEmails(booking._id);
     } catch (deliveryError) {
@@ -365,10 +360,7 @@ async function deliverHodOverrideEmail(originalBookingId) {
   }
 }
 
-/**
- * Executes an HOD override of a faculty booking inside a MongoDB transaction.
- * Preserves both the OVERRIDDEN faculty booking and the new APPROVED HOD booking.
- */
+
 async function overrideBookingByHOD({
   targetBookingId,
   hodUser,
@@ -436,7 +428,7 @@ async function overrideBookingByHOD({
       throw createHttpError(409, 'Cannot override a booking that has already started.');
     }
 
-    // Never override if an official timetable class exists in this slot
+    
     const timetableConflict = await Timetable.findOne({
       resourceType: targetBooking.resourceType,
       resourceId: targetBooking.resourceId,
@@ -450,7 +442,7 @@ async function overrideBookingByHOD({
       throw createHttpError(409, 'Cannot override official timetable classes.');
     }
 
-    // 1. Mark faculty booking as OVERRIDDEN (preserving record)
+    
     targetBooking.status = 'OVERRIDDEN';
     targetBooking.overriddenByUserId = hodUser._id;
     targetBooking.overriddenAt = new Date();
@@ -458,7 +450,7 @@ async function overrideBookingByHOD({
     targetBooking.overrideEmailNotificationStatus = 'PENDING';
     await targetBooking.save({ session });
 
-    // 2. Create HOD booking as APPROVED
+    
     const [hodBooking] = await Booking.create(
       [
         {
@@ -487,7 +479,7 @@ async function overrideBookingByHOD({
       { session }
     );
 
-    // 3. Create audit record in overridehistories
+    
     const [overrideHistory] = await OverrideHistory.create(
       [
         {
@@ -510,7 +502,7 @@ async function overrideBookingByHOD({
       { session }
     );
 
-    // 4. Notify the affected faculty member
+    
     const [notification] = await Notification.create(
       [
         {
@@ -526,7 +518,7 @@ async function overrideBookingByHOD({
       { session }
     );
 
-    // 5. Log override action
+    
     await SystemLog.create(
       [
         {

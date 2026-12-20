@@ -89,7 +89,7 @@ export const api = {
     }),
   getOverrides: () => request('/bookings/overrides'),
 
-  // Admin Dashboard & HOD Override Monitoring
+  
   getAdminOverview: () => request('/admin/overview'),
   getAdminOverrides: () => request('/admin/overrides'),
   getAdminLogs: () => request('/admin/logs'),
@@ -106,12 +106,12 @@ export const api = {
   updateLaboratory: (id, payload) =>
     request(`/admin/laboratories/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
 
-  // Engine Execution Center (OS, DSA, DBMS)
+  
   runEngineTests: (scope = 'ALL') =>
     request('/engines/tests/run', { method: 'POST', body: JSON.stringify({ scope }) }),
   getEngineTestHistory: () => request('/engines/tests/history'),
 
-  // OS Engine (4 Features)
+  
   osScheduling: (payload) =>
     request('/engines/os/scheduling', { method: 'POST', body: JSON.stringify(payload) }),
   osSynchronization: (payload) =>
@@ -121,7 +121,7 @@ export const api = {
   osDeadlock: (payload) =>
     request('/engines/os/deadlock', { method: 'POST', body: JSON.stringify(payload) }),
 
-  // DSA Engine (4 Features)
+  
   dsaQueues: (payload) =>
     request('/engines/dsa/queues', { method: 'POST', body: JSON.stringify(payload) }),
   dsaHashMap: (payload) =>
@@ -131,7 +131,7 @@ export const api = {
   dsaIntervals: (payload) =>
     request('/engines/dsa/intervals', { method: 'POST', body: JSON.stringify(payload) }),
 
-  // DBMS Engine (4 Features: Atomicity, Consistency, Isolation, Indexing & Query Optimization)
+  
   dbmsAtomicity: (payload) =>
     request('/engines/dbms/atomicity', { method: 'POST', body: JSON.stringify(payload) }),
   dbmsConsistency: (payload) =>

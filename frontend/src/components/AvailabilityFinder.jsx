@@ -85,12 +85,12 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
   const [bookingDetailsModal, setBookingDetailsModal] = useState(null);
   const availabilityRequestId = useRef(0);
 
-  // Booking modal state
+  
   const [bookingModalItem, setBookingModalItem] = useState(null);
   const [bookingPurpose, setBookingPurpose] = useState('');
   const [submittingBooking, setSubmittingBooking] = useState(false);
 
-  // HOD override confirmation modal state
+  
   const [overrideModalItem, setOverrideModalItem] = useState(null);
   const [overrideReason, setOverrideReason] = useState('');
   const [overridePurpose, setOverridePurpose] = useState('');
@@ -200,7 +200,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
 
   return (
     <div>
-      {/* Filter Controls */}
+      {}
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="filter-bar">
           <div className="field-group">
@@ -308,7 +308,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
       {feedback && <div className={`alert alert-${feedbackTone}`}>{feedback}</div>}
       {error && <div className="alert alert-error">{error}</div>}
 
-      {/* Room / Lab Cards */}
+      {}
       <div className="room-grid perspective-container">
         {(data?.resources || []).map((item) => {
           const meta = getCardStatusMeta(item);
@@ -333,7 +333,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
                   </span>
                 </div>
 
-                {/* Metadata pills */}
+                {}
                 <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                   {(res.facilities || res.softwareStack || []).slice(0, 4).map((tag) => (
                     <span
@@ -351,7 +351,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
                   ))}
                 </div>
 
-                {/* Dynamic Context Box */}
+                {}
                 <div className="detail-box" style={{ marginTop: 12 }}>
                   {item.available && (
                     <span style={{ color: '#047857', fontWeight: 600 }}>
@@ -396,7 +396,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
                 </div>
               </div>
 
-              {/* Card Action Footer */}
+              {}
               <div>
                 {item.available && canBook && (
                   <button
@@ -468,7 +468,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
         })}
       </div>
 
-      {/* Create Booking Modal */}
+      {}
       {bookingModalItem && (
         <div className="modal-backdrop">
           <div className="modal-panel">
@@ -530,7 +530,7 @@ export default function AvailabilityFinder({ currentUser, onBookingUpdated }) {
         </div>
       )}
 
-      {/* HOD Override Confirmation Modal */}
+      {}
       {overrideModalItem?.existingBooking && (
         <div className="modal-backdrop">
           <div className="modal-panel">

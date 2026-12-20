@@ -58,14 +58,14 @@ describe('RoomSync Bookings & HOD Override API', () => {
   });
 
   test('Faculty books ROOM-101, HOD inspects & overrides with confirmation, timetable class cannot be overridden', async () => {
-    // 1. Verify 3 initially free classrooms
+    
     const availBefore = await request(app)
       .get('/api/resources/availability')
       .query({ resourceType: 'CLASSROOM', bookingDate: testDate, startTime: '10:00', endTime: '11:00' });
     expect(availBefore.status).toBe(200);
     expect(availBefore.body.freeCount).toBe(3);
 
-    // 2. Faculty books ROOM-101
+    
     const bookRes = await request(app)
       .post('/api/bookings')
       .set('Authorization', `Bearer ${facultyToken}`)
@@ -81,7 +81,7 @@ describe('RoomSync Bookings & HOD Override API', () => {
     const facBookingId = bookRes.body.booking._id;
     createdBookingIds.push(facBookingId);
 
-    // 2a. A competing faculty request is saved as REJECTED with its reason.
+    
     const conflictRes = await request(app)
       .post('/api/bookings')
       .set('Authorization', `Bearer ${secondFacultyToken}`)
@@ -95,7 +95,7 @@ describe('RoomSync Bookings & HOD Override API', () => {
     expect(conflictRes.body.booking.conflictDetails.facultyEmail).toBe('arvind.deshmukh@roomsync.demo');
     createdBookingIds.push(conflictRes.body.booking._id);
 
-    // 2b. Malformed dates are stored as rejected attempts with an explanation.
+    
     const invalidRes = await request(app)
       .post('/api/bookings')
       .set('Authorization', `Bearer ${facultyToken}`)
@@ -108,7 +108,7 @@ describe('RoomSync Bookings & HOD Override API', () => {
     expect(invalidRes.body.booking.rejectionReason).toBeTruthy();
     createdBookingIds.push(invalidRes.body.booking._id);
 
-    // 2c. Concurrent requests for an overlapping window cannot both be approved.
+    
     const concurrentRequests = await Promise.all([
       request(app).post('/api/bookings').set('Authorization', `Bearer ${facultyToken}`).send({
         resourceType: 'CLASSROOM', resourceId: 'ROOM-102', bookingDate: testDate,
@@ -126,7 +126,7 @@ describe('RoomSync Bookings & HOD Override API', () => {
     expect(concurrentRequests.map((result) => result.body.booking.status).sort())
       .toEqual(['APPROVED', 'REJECTED']);
 
-    // 3. HOD searches same slot and sees faculty details + override prompt
+    
     const hodCheck = await request(app)
       .get('/api/resources/availability')
       .set('Authorization', `Bearer ${hodToken}`)
@@ -142,7 +142,7 @@ describe('RoomSync Bookings & HOD Override API', () => {
     expect(hodCheck.body.overrideRequiresConfirmation).toBe(true);
     expect(hodCheck.body.existingBooking.facultyId.facultyId).toBe('FAC002');
 
-    // 4. HOD overrides with confirmOverride: true
+    
     const overrideRes = await request(app)
       .post(`/api/bookings/${facBookingId}/override`)
       .set('Authorization', `Bearer ${hodToken}`)
@@ -158,14 +158,14 @@ describe('RoomSync Bookings & HOD Override API', () => {
     );
     expect(overrideRes.body.hodBooking.status).toBe('APPROVED');
 
-    // 5. Faculty notification exists
+    
     const notifRes = await request(app)
       .get('/api/bookings/notifications/my')
       .set('Authorization', `Bearer ${facultyToken}`);
     expect(notifRes.status).toBe(200);
     expect(notifRes.body.notifications.some((n) => n.type === 'BOOKING_OVERRIDDEN')).toBe(true);
 
-    // 6. Official timetable class (ROOM-104) cannot be overridden or booked
+    
     const ttRes = await request(app)
       .get('/api/resources/availability')
       .set('Authorization', `Bearer ${hodToken}`)

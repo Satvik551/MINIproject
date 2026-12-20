@@ -1,9 +1,7 @@
 const { Classroom, Laboratory, Booking, Timetable } = require('../models');
 const { parseTimeInterval, normalizeDateString, getDayOfWeek } = require('../utils/time');
 
-/**
- * OS-01: Process Management and Scheduling (FCFS, Priority, Round Robin)
- */
+
 function runProcessScheduling({ processes = [], algorithm = 'FCFS', timeQuantum = 2 } = {}) {
   const algo = String(algorithm || 'FCFS').trim().toUpperCase();
   if (!['FCFS', 'PRIORITY', 'ROUND_ROBIN'].includes(algo)) {
@@ -84,7 +82,7 @@ function runProcessScheduling({ processes = [], algorithm = 'FCFS', timeQuantum 
       remaining.splice(remaining.indexOf(chosen), 1);
     }
   } else {
-    // ROUND_ROBIN
+    
     const sortedByArrival = [...normalized].sort((a, b) =>
       a.arrivalTime !== b.arrivalTime ? a.arrivalTime - b.arrivalTime : a.orderIndex - b.orderIndex
     );
@@ -159,9 +157,7 @@ function runProcessScheduling({ processes = [], algorithm = 'FCFS', timeQuantum 
   };
 }
 
-/**
- * OS-02: Process Synchronization (Mutex & Critical Section Management)
- */
+
 class AsyncMutex {
   constructor() {
     this._tail = Promise.resolve();
@@ -288,9 +284,7 @@ async function runProcessSynchronization({ resourceCode = 'ROOM-101', bookingDat
   };
 }
 
-/**
- * OS-03: Resource Management (Allocation, Availability, Release & Utilization)
- */
+
 async function runResourceManagement({ bookingDate, startTime = '10:00', endTime = '11:00', simulateAction = null, targetCode = null } = {}) {
   const dateStr = bookingDate ? normalizeDateString(bookingDate) : '2026-12-28';
   const dayOfWeek = getDayOfWeek(dateStr);
@@ -381,9 +375,7 @@ async function runResourceManagement({ bookingDate, startTime = '10:00', endTime
   };
 }
 
-/**
- * OS-04: Deadlock Detection and Handling (RAG, Wait-For Graph, Cycle Detection & Recovery)
- */
+
 function runDeadlockDetection({ allocations = [], requests = [] } = {}) {
   if (!Array.isArray(allocations) && !Array.isArray(requests)) {
     const err = new Error('allocations and requests arrays are required.');
@@ -419,7 +411,7 @@ function runDeadlockDetection({ allocations = [], requests = [] } = {}) {
   }
 
   function detectCycles(adjMap, nodes) {
-    const color = new Map(); // 0=WHITE, 1=GRAY, 2=BLACK
+    const color = new Map(); 
     for (const n of nodes) color.set(n, 0);
     const cycles = [];
     const stack = [];
@@ -451,12 +443,12 @@ function runDeadlockDetection({ allocations = [], requests = [] } = {}) {
 
   let recoveryAction = null;
   if (deadlockDetected) {
-    // Recovery: preempt the last process in the first cycle that holds resources
+    
     const firstCycle = cycles[0];
     const victim = firstCycle.find((p) => (resourcesHeldByProcess.get(p) || []).length > 0) || firstCycle[0];
     const releasedResources = resourcesHeldByProcess.get(victim) || [];
 
-    // Rebuild Wait-For Graph without victim
+    
     const postAdj = new Map();
     for (const edge of waitForEdges) {
       if (edge.from !== victim && edge.to !== victim) {

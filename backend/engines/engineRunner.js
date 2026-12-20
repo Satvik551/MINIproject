@@ -61,7 +61,7 @@ async function runOSTestSuite() {
       const rr = osEngine.runProcessScheduling({ processes, algorithm: 'ROUND_ROBIN', timeQuantum: 2 });
 
       assert.deepStrictEqual(fcfs.executionOrder, ['P1', 'P2', 'P3']);
-      assert.deepStrictEqual(prio.executionOrder, ['P1', 'P2', 'P3']); // P1 starts at t=0, P2 preempts/runs next at t=4 ahead of P3
+      assert.deepStrictEqual(prio.executionOrder, ['P1', 'P2', 'P3']); 
       assert.ok(rr.ganttChart.length >= 4);
       return {
         input: { algorithm: 'FCFS | PRIORITY | ROUND_ROBIN', processes },
@@ -271,7 +271,7 @@ async function runDBMSTestSuite() {
   const initialAlloc = initialRoom101?.activeAllocationCount || 0;
 
   try {
-    // AT-01
+    
     cases.push(
       await runCase('AT-01', 'DBMS-01', 'Atomicity: Successful All-or-Nothing Booking Updates', async () => {
         const bkCode = `BK-AT01-${tag}`;
@@ -296,7 +296,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // AT-02
+    
     cases.push(
       await runCase('AT-02', 'DBMS-01', 'Atomicity: Failed Operation Leaves No Partial Allocation', async () => {
         const bkCode = `BK-AT02-${tag}`;
@@ -325,7 +325,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // CO-01
+    
     cases.push(
       await runCase('CO-01', 'DBMS-02', 'Consistency: Valid Booking Data Accepted', async () => {
         const out = await dbmsEngine.validateConsistency({
@@ -345,7 +345,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // CO-02
+    
     cases.push(
       await runCase('CO-02', 'DBMS-02', 'Consistency: Invalid Time Interval Rejected', async () => {
         const out = await dbmsEngine.validateConsistency({
@@ -366,7 +366,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // CO-03
+    
     cases.push(
       await runCase('CO-03', 'DBMS-02', 'Consistency: Invalid User Role Rejected', async () => {
         const out = await dbmsEngine.validateConsistency({
@@ -387,7 +387,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // CO-04
+    
     cases.push(
       await runCase('CO-04', 'DBMS-02', 'Consistency: Invalid Resource Reference Rejected', async () => {
         const out = await dbmsEngine.validateConsistency({
@@ -407,7 +407,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // IS-01 & IS-02
+    
     cases.push(
       await runCase('IS-01', 'DBMS-03', 'Isolation: Simultaneous Overlapping Requests (1 Approved, 1 Rejected)', async () => {
         const isoDate = getFutureDate(35);
@@ -452,7 +452,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // IS-04 (concurrent HOD & faculty priority)
+    
     cases.push(
       await runCase('IS-04', 'DBMS-03', 'Isolation: Concurrent HOD & Faculty Priority Handling', async () => {
         const isoDate = getFutureDate(49);
@@ -476,7 +476,7 @@ async function runDBMSTestSuite() {
       })
     );
 
-    // IQ-01..04
+    
     cases.push(
       await runCase('IQ-01', 'DBMS-04', 'Indexing & Query Optimization: Index Verification, Explain Stats & Aggregation', async () => {
         const out = await dbmsEngine.runIndexingAndQueryOptimization({

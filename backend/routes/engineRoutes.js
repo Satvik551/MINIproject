@@ -8,7 +8,7 @@ const { optionalAuthenticate } = require('../middleware/auth');
 
 const router = express.Router();
 
-// OS ENGINE (4 features)
+
 router.post('/os/scheduling', (req, res, next) => {
   try {
     res.json(osEngine.runProcessScheduling(req.body));
@@ -41,7 +41,7 @@ router.post('/os/deadlock', (req, res, next) => {
   }
 });
 
-// DSA ENGINE (4 features)
+
 router.post('/dsa/queues', (req, res, next) => {
   try {
     res.json(dsaEngine.runPriorityAndFifoQueue(req.body));
@@ -74,7 +74,7 @@ router.post('/dsa/intervals', (req, res, next) => {
   }
 });
 
-// DBMS ENGINE (4 features: Atomicity, Consistency, Isolation, Indexing & Query Optimization)
+
 router.post('/dbms/atomicity', async (req, res, next) => {
   try {
     res.json(await dbmsEngine.executeAtomicBooking(req.body));
@@ -107,7 +107,7 @@ router.post('/dbms/indexing', async (req, res, next) => {
   }
 });
 
-// ENGINE EXECUTION CENTER TEST RUNNER
+
 router.post('/tests/run', optionalAuthenticate, async (req, res, next) => {
   try {
     const scope = (req.body && req.body.scope) || 'ALL';

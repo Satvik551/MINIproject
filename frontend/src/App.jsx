@@ -46,7 +46,7 @@ export default function App() {
       const ov = await api.getAcademicOverview();
       setOverview(ov);
     } catch {
-      // Backend or DB not yet connected
+      
     }
   }, []);
 
@@ -56,7 +56,7 @@ export default function App() {
       const res = await api.getMyNotifications();
       setNotifications(res.notifications || []);
     } catch {
-      // Ignore if unauthenticated
+      
     }
   }, []);
 
@@ -223,7 +223,7 @@ export default function App() {
         </header>
 
         <main className="content-wrap">
-          {/* 3D Animated KPI Summary Strip (non-engine views) */}
+          {}
           {counts && !['engines', 'admin', 'override-monitor'].includes(activeTab) && !isStudent && (
             <div className="kpi-grid perspective-container">
               <div className="kpi-card dashboard-card card-3d hover-lift glow-border">

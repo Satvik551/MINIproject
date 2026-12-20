@@ -241,19 +241,19 @@ describe('DBMS Engine (4 Features: Atomicity, Consistency, Isolation, Indexing &
       dayOfWeek: 'MONDAY'
     });
 
-    // IQ-01: Index creation & verification
+    
     expect(out.indexesSummary.users).toContain('idx_users_email_unique');
     expect(out.indexesSummary.students).toContain('idx_students_usn_unique');
     expect(out.indexesSummary.bookings).toContain('idx_bookings_active_slot_unique');
 
-    // IQ-02: Indexed resource lookup (MongoDB 8.0 uses EXPRESS_IXSCAN or IXSCAN)
+    
     expect(out.comparison.indexedClassroomLookup.stage).toMatch(/IXSCAN/);
     expect(out.comparison.indexedClassroomLookup.totalDocsExamined).toBe(1);
 
-    // IQ-03: Aggregation query
+    
     expect(out.aggregations.timetableByDay.length).toBeGreaterThanOrEqual(5);
 
-    // IQ-04: Explain comparison (IXSCAN vs COLLSCAN)
+    
     expect(out.comparison.forcedCollectionScan.stage).toBe('COLLSCAN');
     expect(out.comparison.forcedCollectionScan.totalDocsExamined).toBeGreaterThanOrEqual(
       out.comparison.indexedClassroomLookup.totalDocsExamined

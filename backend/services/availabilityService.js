@@ -13,9 +13,7 @@ function createHttpError(statusCode, message, details = {}) {
   return err;
 }
 
-/**
- * Resolves a classroom or laboratory by ObjectId or code.
- */
+
 async function resolveResource(resourceType, resourceIdentifier) {
   const normalizedType = String(resourceType || '').toUpperCase();
   if (normalizedType !== 'CLASSROOM' && normalizedType !== 'LABORATORY') {
@@ -42,9 +40,7 @@ async function resolveResource(resourceType, resourceIdentifier) {
   return { resourceType: normalizedType, resource };
 }
 
-/**
- * Checks dynamic availability for a specific classroom/laboratory, date, and time window.
- */
+
 async function checkResourceAvailability({
   resourceType,
   resourceId,
@@ -58,7 +54,7 @@ async function checkResourceAvailability({
   const dayOfWeek = getDayOfWeek(normalizedDate);
   const interval = parseTimeInterval(startTime, endTime);
 
-  // 1. Check physical/configuration status first (never treat unbooked inactive/reserved rooms as free)
+  
   if (!resource.isBookable || resource.operationalStatus !== 'ACTIVE') {
     return {
       resourceType: normalizedType,
@@ -80,7 +76,7 @@ async function checkResourceAvailability({
     };
   }
 
-  // 2. Check official timetable overlap
+  
   const timetableConflict = await Timetable.findOne({
     resourceType: normalizedType,
     resourceId: resource._id,
@@ -113,7 +109,7 @@ async function checkResourceAvailability({
     };
   }
 
-  // 3. Check active booking overlap
+  
   const existingBooking = await Booking.findOne({
     resourceType: normalizedType,
     resourceId: resource._id,
@@ -165,7 +161,7 @@ async function checkResourceAvailability({
     };
   }
 
-  // 4. Resource is free for this date and slot
+  
   return {
     resourceType: normalizedType,
     resource,
@@ -184,9 +180,7 @@ async function checkResourceAvailability({
   };
 }
 
-/**
- * Lists dynamic availability for all classrooms or laboratories for a date and time interval.
- */
+
 async function listAvailabilityForWindow({
   resourceType = 'CLASSROOM',
   bookingDate,

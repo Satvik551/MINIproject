@@ -26,13 +26,11 @@ const ALL_MODELS = [
   SystemLog
 ];
 
-/**
- * Ensures all 12 collections and their Mongoose indexes exist without deleting existing data.
- */
+
 async function ensureCollectionsAndIndexes() {
   for (const model of ALL_MODELS) {
     await model.createCollection().catch((err) => {
-      // Collection already exists (NamespaceExists / code 48) is safe to ignore
+      
       if (err && err.code !== 48 && err.codeName !== 'NamespaceExists') {
         throw err;
       }

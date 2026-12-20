@@ -19,14 +19,14 @@ const bookingSchema = new mongoose.Schema(
       enum: ['Classroom', 'Laboratory']
     },
     resourceCode: { type: String, required: true, trim: true, uppercase: true },
-    bookingDate: { type: String, required: true, trim: true }, // YYYY-MM-DD
+    bookingDate: { type: String, required: true, trim: true }, 
     dayOfWeek: {
       type: String,
       required: false,
       enum: ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY']
     },
-    startTime: { type: String, required: false, trim: true }, // HH:MM
-    endTime: { type: String, required: false, trim: true }, // HH:MM
+    startTime: { type: String, required: false, trim: true }, 
+    endTime: { type: String, required: false, trim: true }, 
     startMinute: { type: Number, required: false },
     endMinute: { type: Number, required: false },
     bookedByUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },

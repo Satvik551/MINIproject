@@ -17,9 +17,7 @@ function signToken(user) {
   );
 }
 
-/**
- * Authenticates Bearer JWT tokens and attaches req.user and req.faculty (if applicable).
- */
+
 async function authenticate(req, res, next) {
   try {
     const authHeader = req.headers.authorization || '';
@@ -45,9 +43,7 @@ async function authenticate(req, res, next) {
   }
 }
 
-/**
- * Optional auth middleware so public availability checks can still detect HOD role when signed in.
- */
+
 async function optionalAuthenticate(req, _res, next) {
   try {
     const authHeader = req.headers.authorization || '';
@@ -64,7 +60,7 @@ async function optionalAuthenticate(req, _res, next) {
       }
     }
   } catch {
-    // Ignore invalid optional token
+    
   }
   return next();
 }

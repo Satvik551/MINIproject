@@ -20,12 +20,12 @@ export default function AdminDashboardView({ currentUser }) {
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
 
-  // Quick add student form
+  
   const [newUsn, setNewUsn] = useState('');
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentEmail, setNewStudentEmail] = useState('');
 
-  // Quick add faculty form
+  
   const [newFacId, setNewFacId] = useState('');
   const [newFacName, setNewFacName] = useState('');
   const [newFacEmail, setNewFacEmail] = useState('');
@@ -181,7 +181,7 @@ export default function AdminDashboardView({ currentUser }) {
       {error && <div className="alert alert-error">{error}</div>}
       {feedback && <div className="alert alert-success">{feedback}</div>}
 
-      {/* 3D Monitoring KPI Cards */}
+      {}
       {c && (
         <div className="kpi-grid perspective-container">
           <div className="kpi-card card-3d hover-lift glow-border">
@@ -230,7 +230,7 @@ export default function AdminDashboardView({ currentUser }) {
         </div>
       )}
 
-      {/* Sub-navigation */}
+      {}
       <div className="dashboard-card" style={{ padding: 14, marginBottom: 18, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <button
           type="button"

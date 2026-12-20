@@ -1,16 +1,12 @@
 const dns = require('dns');
 const mongoose = require('mongoose');
 
-/**
- * Redacts credentials from any MongoDB connection URI found in strings or errors.
- */
+
 function redactUriCredentials(text = '') {
   return String(text).replace(/(mongodb(?:\+srv)?:\/\/)([^@\s]+@)/gi, '$1***:***@');
 }
 
-/**
- * Validates that MONGODB_URI is configured with real Atlas details (no placeholders).
- */
+
 function validateMongoEnv() {
   const uri = process.env.MONGODB_URI;
   const dbName = process.env.DB_NAME || 'roomsync';
@@ -38,9 +34,7 @@ function validateMongoEnv() {
   return { uri: trimmed, dbName };
 }
 
-/**
- * Connects to the existing MongoDB Atlas cluster using Mongoose and verifies database access.
- */
+
 async function connectDB() {
   try {
     const { uri, dbName } = validateMongoEnv();
@@ -85,7 +79,7 @@ async function connectDB() {
       }
     }
 
-    // Verify active database connectivity with ping
+    
     await mongoose.connection.db.admin().ping();
 
     console.log('MongoDB Atlas connected successfully.');

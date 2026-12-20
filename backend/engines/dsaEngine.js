@@ -1,9 +1,7 @@
 const { Classroom, Laboratory } = require('../models');
 const { parseTimeInterval } = require('../utils/time');
 
-/**
- * Min-Heap Priority Queue (HOD=1 > FACULTY=2, FIFO tie-breaking by sequenceNumber)
- */
+
 class PriorityQueue {
   constructor() {
     this.heap = [];
@@ -73,9 +71,7 @@ class FIFOQueue {
   }
 }
 
-/**
- * DSA-01: Priority Queue (HOD=1, Faculty=2) and FIFO Queue
- */
+
 function runPriorityAndFifoQueue({ requests = [], existingApprovedBookings = [] } = {}) {
   if (!Array.isArray(requests) || requests.length === 0) {
     const err = new Error('requests array must contain at least one booking request.');
@@ -132,9 +128,7 @@ function runPriorityAndFifoQueue({ requests = [], existingApprovedBookings = [] 
   };
 }
 
-/**
- * DSA-02: Hash Map and Resource Lookup
- */
+
 async function runHashMapLookup({ resourceId, resources = null } = {}) {
   if (!resourceId || !String(resourceId).trim()) {
     const err = new Error('resourceId is required for Hash Map lookup.');
@@ -198,9 +192,7 @@ async function runHashMapLookup({ resourceId, resources = null } = {}) {
   };
 }
 
-/**
- * DSA-03: Graph Algorithms (Adjacency List, BFS, DFS, Cycle Detection)
- */
+
 function runGraphAlgorithms({ nodes = [], edges = [], startNode = null } = {}) {
   if (!Array.isArray(nodes) || nodes.length === 0) {
     const err = new Error('At least one graph node is required.');
@@ -220,7 +212,7 @@ function runGraphAlgorithms({ nodes = [], edges = [], startNode = null } = {}) {
 
   const root = startNode && adj.has(String(startNode)) ? String(startNode) : String(nodes[0]);
 
-  // BFS
+  
   const bfsVisited = new Set([root]);
   const bfsQueue = [root];
   const bfsOrder = [];
@@ -235,7 +227,7 @@ function runGraphAlgorithms({ nodes = [], edges = [], startNode = null } = {}) {
     }
   }
 
-  // DFS + 3-Color Cycle Detection
+  
   const dfsVisited = new Set();
   const dfsOrder = [];
   function dfsTraverse(u) {
@@ -292,9 +284,7 @@ function runGraphAlgorithms({ nodes = [], edges = [], startNode = null } = {}) {
   };
 }
 
-/**
- * DSA-04: Interval Scheduling, Overlap Detection, Binary Search & Merge Sort
- */
+
 function mergeSortBy(arr, keyFn) {
   if (arr.length <= 1) return arr;
   const mid = Math.floor(arr.length / 2);
@@ -353,7 +343,7 @@ function runIntervalScheduling({ intervals = [], searchResources = [], searchCod
     for (let j = i + 1; j < sortedIntervals.length; j += 1) {
       const a = sortedIntervals[i];
       const b = sortedIntervals[j];
-      if (b.startMinute >= a.endMinute) break; // Sorted by startMinute -> early stop!
+      if (b.startMinute >= a.endMinute) break; 
       if (a.resourceCode === b.resourceCode) {
         overlappingPairs.push({
           first: a.id,

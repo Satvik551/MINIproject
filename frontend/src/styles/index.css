@@ -76,7 +76,7 @@ textarea {
   font-family: inherit;
 }
 
-/* App Shell */
+
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -271,7 +271,7 @@ textarea {
   margin: 0 auto;
 }
 
-/* Cards & Grids */
+
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -364,7 +364,7 @@ textarea {
   border-left: 4px solid #64748b;
 }
 
-/* Badges & Pills */
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -448,7 +448,7 @@ textarea {
   border: 1px solid #cbd5e1;
 }
 
-/* Buttons & Forms */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -567,7 +567,7 @@ textarea {
   border-color: #93c5fd;
 }
 
-/* Info Box & Alerts */
+
 .alert {
   padding: 12px 16px;
   border-radius: var(--radius-md);
@@ -615,7 +615,7 @@ textarea {
   gap: 5px;
 }
 
-/* Tables */
+
 .table-wrap {
   overflow-x: auto;
 }
@@ -646,7 +646,7 @@ tr:hover td {
   background: #fafcff;
 }
 
-/* Modal */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -693,7 +693,7 @@ tr:hover td {
   gap: 10px;
 }
 
-/* Login Screen */
+
 .login-page {
   min-height: 100vh;
   display: grid;
@@ -769,9 +769,7 @@ tr:hover td {
   }
 }
 
-/* =========================================================================
-   PROFESSIONAL 3D ANIMATED UI SYSTEM (RoomSync Enterprise Upgrade)
-   ========================================================================= */
+
 
 @keyframes spinGradient {
   0% {

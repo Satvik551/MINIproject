@@ -40,9 +40,7 @@ async function withResourceLock(lockKey, work) {
   }
 }
 
-/**
- * DBMS-01: Atomicity (All-or-nothing booking updates: booking + resource allocation + activity log)
- */
+
 async function executeAtomicBooking({
   bookingId,
   resourceId = 'ROOM-101',
@@ -56,7 +54,7 @@ async function executeAtomicBooking({
   simulateFailureAtStep = null,
   isDemoData = true
 } = {}) {
-  // Validate consistency first
+  
   const consistency = await validateConsistency(
     {
       resourceId,
@@ -86,7 +84,7 @@ async function executeAtomicBooking({
 
   try {
     const result = await runInTransaction(async (session) => {
-      // Check timetable and active bookings inside atomic boundary
+      
       const ttConflict = await Timetable.findOne({
         resourceType: normalizedType,
         resourceId: resource._id,
@@ -116,7 +114,7 @@ async function executeAtomicBooking({
         );
       }
 
-      // 1. Create booking record
+      
       const [booking] = await Booking.create(
         [
           {
@@ -142,7 +140,7 @@ async function executeAtomicBooking({
         { session }
       );
 
-      // 2. Update resource allocation metadata
+      
       await ResourceModel.updateOne(
         { _id: resource._id },
         {
@@ -156,7 +154,7 @@ async function executeAtomicBooking({
         throw createHttpError(500, 'Simulated failure during activity recording; all partial updates aborted.');
       }
 
-      // 3. Record booking activity
+      
       const [activityLog] = await SystemLog.create(
         [
           {
@@ -215,9 +213,7 @@ async function executeAtomicBooking({
   }
 }
 
-/**
- * DBMS-02: Consistency (Validates roles, IDs, dates, intervals, capacity, timetable & 3 free rooms)
- */
+
 async function validateConsistency(
   {
     resourceId,
@@ -236,7 +232,7 @@ async function validateConsistency(
   const errors = [];
   const checks = [];
 
-  // 1. User Role validation
+  
   const normalizedRole = String(userRole || '').toUpperCase();
   const allowedBookingRoles = ['FACULTY', 'HOD', 'ADMIN'];
   if (!allowedBookingRoles.includes(normalizedRole)) {
@@ -245,7 +241,7 @@ async function validateConsistency(
     checks.push({ rule: 'VALID_USER_ROLE', status: 'PASS', value: normalizedRole });
   }
 
-  // 2. Booking status enum validation
+  
   const allowedStatuses = ['PENDING', 'APPROVED', 'OVERRIDDEN', 'CANCELLED', 'REJECTED'];
   const normalizedStatus = String(bookingStatus || 'APPROVED').toUpperCase();
   if (!allowedStatuses.includes(normalizedStatus)) {
@@ -254,7 +250,7 @@ async function validateConsistency(
     checks.push({ rule: 'VALID_BOOKING_STATUS', status: 'PASS', value: normalizedStatus });
   }
 
-  // 3. Time interval validation (startTime must be strictly earlier than endTime)
+  
   let interval = null;
   try {
     interval = parseTimeInterval(startTime, endTime);
@@ -267,7 +263,7 @@ async function validateConsistency(
     errors.push('Invalid time interval. Start time must be earlier than end time.');
   }
 
-  // 4. Booking date validation
+  
   let normalizedDate = null;
   let dayOfWeek = null;
   try {
@@ -278,7 +274,7 @@ async function validateConsistency(
     errors.push(err.message);
   }
 
-  // 5. Resource ID & capacity validation
+  
   let resolvedResource = null;
   try {
     resolvedResource = await resolveResource(resourceType, resourceId);
@@ -309,7 +305,7 @@ async function validateConsistency(
     errors.push(err.message);
   }
 
-  // 6. Faculty / Student ID validation
+  
   let faculty = null;
   let user = null;
   if (facultyId) {
@@ -335,7 +331,7 @@ async function validateConsistency(
     }
   }
 
-  // 7. Initially free classrooms invariant check (must be exactly 3)
+  
   const initialFreeCount = await Classroom.countDocuments({ isInitiallyFree: true });
   if (initialFreeCount !== 3) {
     errors.push(`Dataset consistency violation: expected 3 initially free classrooms, found ${initialFreeCount}.`);
@@ -343,7 +339,7 @@ async function validateConsistency(
     checks.push({ rule: 'THREE_INITIALLY_FREE_CLASSROOMS', status: 'PASS', value: initialFreeCount });
   }
 
-  // 8. Timetable conflict check
+  
   if (resolvedResource && dayOfWeek && interval) {
     const ttConflict = await Timetable.findOne({
       resourceType: resolvedResource.resourceType,
@@ -385,9 +381,7 @@ async function validateConsistency(
   };
 }
 
-/**
- * DBMS-03: Isolation (Concurrent booking protection, atomic conflict check & HOD priority)
- */
+
 async function executeIsolatedConcurrentBookings({
   resourceId = 'ROOM-101',
   resourceType = 'CLASSROOM',
@@ -412,7 +406,7 @@ async function executeIsolatedConcurrentBookings({
         const purpose = req.purpose || `Isolation Test ${requestLabel}`;
 
         try {
-          // If HOD sends allowOverrideIfFacultyBooked: true and an active faculty booking exists, follow HOD override rules
+          
           if (role === 'HOD' && req.allowOverride === true) {
             const iv = parseTimeInterval(req.startTime, req.endTime);
             const existing = await Booking.findOne({
@@ -536,14 +530,12 @@ function extractPlanSummary(explainDoc) {
   };
 }
 
-/**
- * DBMS-04: Indexing and Query Optimization (Indexes, Indexed vs Unindexed Explain Stats & Aggregation)
- */
+
 async function runIndexingAndQueryOptimization({ resourceCode = 'ROOM-104', dayOfWeek = 'MONDAY' } = {}) {
   const code = String(resourceCode).trim().toUpperCase();
   const day = String(dayOfWeek).trim().toUpperCase();
 
-  // 1. Retrieve index definitions across core collections
+  
   const [userIndexes, studentIndexes, classroomIndexes, timetableIndexes, bookingIndexes] =
     await Promise.all([
       User.collection.indexes(),
@@ -553,7 +545,7 @@ async function runIndexingAndQueryOptimization({ resourceCode = 'ROOM-104', dayO
       Booking.collection.indexes()
     ]);
 
-  // 2. Compare indexed query vs forced collection scan on timetables/classrooms
+  
   const indexedQueryExplain = await Timetable.collection
     .find({ resourceCode: code, dayOfWeek: day })
     .explain('executionStats');
@@ -571,7 +563,7 @@ async function runIndexingAndQueryOptimization({ resourceCode = 'ROOM-104', dayO
   const unindexedStats = extractPlanSummary(unindexedScanExplain);
   const classroomLookupStats = extractPlanSummary(indexedClassroomExplain);
 
-  // 3. Aggregation pipeline: timetable slot count grouped by dayOfWeek + booking counts by status
+  
   const [timetableByDay, bookingsByStatus] = await Promise.all([
     Timetable.aggregate([
       { $match: { isActive: true } },
